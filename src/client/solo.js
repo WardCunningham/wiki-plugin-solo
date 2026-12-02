@@ -1,4 +1,4 @@
-const delay = time => new Promise(res => setTimeout(res, time))
+// const delay = time => new Promise(res => setTimeout(res, time))
 
 function expand(text) {
   return text
@@ -24,7 +24,7 @@ function lineup($item) {
 
 // https://github.com/bitinn/node-fetch/issues/481
 function absolute(url) {
-  return url.replace(/^(https?:)\/([^\/])/, `$1//${location.host}/$2`)
+  return url.replace(/^(https?:)\/([^/])/, `$1//${location.host}/$2`)
 }
 
 function parse($item, { text, aspects = [] }) {
@@ -125,12 +125,12 @@ async function emit($item, item) {
       </button></p>`)
 }
 
-const dopopup = event => {
+const dopopup = () => {
   const doing = { type: 'batch', sources: todo, pageKey }
   const popup = window.open('/plugins/solo/dialog/#', 'solo', 'popup,height=720,width=1280')
   if (popup.location.pathname != '/plugins/solo/dialog/') {
     console.log('launching new dialog')
-    popup.addEventListener('load', event => {
+    popup.addEventListener('load', () => {
       console.log('launched and loaded')
       popup.postMessage(doing, window.origin)
     })
@@ -182,10 +182,11 @@ function soloListener(event) {
       wiki.pageHandler.context = context
       wiki.doInternalLink(title, $page)
       break
-    case 'showResult':
+    case 'showResult': {
       const options = keepLineup ? {} : { $page }
       wiki.showResult(wiki.newPage(page), options)
       break
+    }
     // default:
     // console.error({ where:'soloListener', message: "unknown action", data })
   }
