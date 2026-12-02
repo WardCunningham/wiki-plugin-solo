@@ -626,9 +626,15 @@ window.dopreview = event => {
   const aspects = [...window.beamlist.querySelectorAll('input[type=checkbox]:checked')]
     .map(e => beam[+e.value])
   const title = 'New Aspects for Solo'
+  let svg = document.querySelector('#target svg')
+  // add a viewBox, and remove width and height
+  let {x,y, width:w, height:h} = svg.getBBox();
+  svg.setAttribute('viewBox', `${x} ${y} ${w} ${h}`);
+  svg.removeAttribute('width');
+  svg.removeAttribute('height');
   const story = [
     {type:'paragraph',text:'This page saved from previous page in wiki.'},
-    {type:'graphviz',text:window.dot},
+    {type:'html',text: svg.outerHTML},
     {type:'solo',text:'INCLUDED',aspects}]
 
   const page = {title,story}
