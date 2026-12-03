@@ -629,6 +629,7 @@ window.dopreview = event => {
   let svg = document.querySelector('#target svg')
   // add a viewBox, and remove width and height
   let {x,y, width:w, height:h} = svg.getBBox();
+  svg = svg.cloneNode(true);
   svg.setAttribute('viewBox', `${x} ${y} ${w} ${h}`);
   svg.removeAttribute('width');
   svg.removeAttribute('height');
