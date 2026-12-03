@@ -1,6 +1,6 @@
 assets
 client/solo.js
-client/solo.map
+client/solo.js.map
 commons
 coverage
 cve-report
