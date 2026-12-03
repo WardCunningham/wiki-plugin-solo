@@ -3,6 +3,7 @@ client/solo.js
 client/solo.map
 commons
 coverage
+cve-report
 node_modules
 npm-debug.log
 meta-client.json
