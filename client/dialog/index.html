@@ -630,6 +630,14 @@ window.dopreview = event => {
   // add a viewBox, and remove width and height
   let {x,y, width:w, height:h} = svg.getBBox();
   svg = svg.cloneNode(true);
+  // alter links so they work in HTML plugin
+  svg.querySelectorAll('a').forEach(a => {
+    let rawLink = a.getAttribute('xlink:title')
+    let link = Object.fromEntries(rawLink.split('\n').map(p => p.split(': ')))
+    a.setAttribute('data-title',link.title)
+    a.setAttribute('data-site', link.site)
+    a.closest('.node').querySelector('title').textContent = rawLink
+  })
   svg.setAttribute('viewBox', `${x} ${y} ${w} ${h}`);
   svg.removeAttribute('width');
   svg.removeAttribute('height');
