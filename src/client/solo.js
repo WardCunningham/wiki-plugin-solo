@@ -99,18 +99,14 @@ async function link(url) {
   return lines.map(line => JSON.parse(line))
 }
 
-let parsed
-let todo = []
-let pageKey
 async function emit($item, item) {
-  pageKey = $item.parents('.page').data('key')
-  parsed = parse($item, item)
+  const pageKey = $item.parents('.page').data('key')
+  const parsed = parse($item, item)
   $item.append(`
       <div style="background-color:#eee;padding:15px;">
         <p>${parsed.output}</p>
       </div>`)
-  todo = await Promise.all(parsed.graphs)
-  console.log({ todo })
+  const todo = await Promise.all(parsed.graphs)
   const included = todo
     .filter(source => source.source == 'included')
     .map(source => source.aspects)
@@ -120,27 +116,25 @@ async function emit($item, item) {
     $item.get(0).aspectData = () => included
   }
   $item.find('div').append(`
-      <p><button onclick="window.plugins.solo.dopopup(event)">
+      <p><button>
         view in solo
       </button></p>`)
-}
-
-const dopopup = () => {
-  const doing = { type: 'batch', sources: todo, pageKey }
-  const popup = window.open('/plugins/solo/dialog/#', 'solo', 'popup,height=720,width=1280')
-  if (popup.location.pathname != '/plugins/solo/dialog/') {
-    console.log('launching new dialog')
-    popup.addEventListener('load', () => {
-      console.log('launched and loaded')
+  $item.find('button').on('click', () => {
+    const doing = { type: 'batch', sources: todo, pageKey }
+    const popup = window.open('/plugins/solo/dialog/#', 'solo', 'popup,height=720,width=1280')
+    if (popup.location.pathname != '/plugins/solo/dialog/') {
+      popup.addEventListener(
+        'load',
+        () => {
+          popup.postMessage(doing, window.origin)
+        },
+        { once: true },
+      )
+    } else {
       popup.postMessage(doing, window.origin)
-    })
-  } else {
-    console.log('reusing existing dialog')
-    popup.postMessage(doing, window.origin)
-  }
+    }
+  })
 }
-
-// window.plugins.solo.dopopup = popup
 
 function bind($item, item) {
   return $item.dblclick(() => {
@@ -203,7 +197,7 @@ if (typeof window !== 'undefined' && window !== null) {
 }
 
 if (typeof window !== 'undefined' && window !== null) {
-  window.plugins.solo = { emit, bind, dopopup }
+  window.plugins.solo = { emit, bind }
 }
 
 export const solo = typeof window == 'undefined' ? { expand } : undefined
